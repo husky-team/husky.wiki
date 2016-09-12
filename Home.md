@@ -1,7 +1,7 @@
 # Husky Wiki
 
 * [Quick Start](https://github.com/husky-team/husky/wiki/Quick-Start): this gives you a quick introduction to programming in C++ Husky
-* Config How-to
+* [Config How-to](https://github.com/husky-team/husky/wiki/Config-How-to)
 * Components Guide:
     * Object List: the primary data abstraction
     * Channel: objects communicate through channels
