@@ -1,6 +1,6 @@
 # Husky Wiki
 
-* Quick start: this gives you a quick introduction to programming in C++ Husky
+* [Quick Start](https://github.com/husky-team/husky/wiki/Quick-Start): this gives you a quick introduction to programming in C++ Husky
 * Components guide:
     * Object List: the primary data abstraction
     * Channel: objects communicate through channels
