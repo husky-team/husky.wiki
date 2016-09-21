@@ -6,19 +6,19 @@ If you consider each Object List as a vertex in a workflow graph, then Channels 
 
 Currently, 4 kinds of Channels are available in Husky.
 
-* PushChannel
+* Push Channel
 
-* PushCombinedChannel
+* Push Combined Channel
 
-* BroadcastChannel
+* Broadcast Channel
 
-* MigrateChannel
+* Migrate Channel
 
 ## Channel Factory
 
 All Channels should be created through the `ChannelFactory`. The life cycle of the channels is beyond the scope, so if you want to really destroy a channel, you need to use `drop_channel` function.
 
-The APIs for ChannelFactory are listed (The ChannelFacotry namespace is omitted):
+The APIs for ChannelFactory are listed (The ChannelFactory namespace is omitted):
 
 ```c++
 
