@@ -16,7 +16,7 @@ Currently, 4 kinds of Channels are available in Husky.
 
 ## Channel Factory
 
-All Channels should be created through the `ChannelFactory`. The life cycle of the channels is beyond the scope, so if you want to really destroy a channel, you need to use `drop_channel` function
+All Channels should be created through the `ChannelFactory`. The life cycle of the channels is beyond the scope, so if you want to really destroy a channel, you need to use `drop_channel` function.
 
 The APIs for ChannelFactory are listed (The ChannelFacotry namespace is omitted):
 
@@ -167,7 +167,7 @@ list_execute(src_list, [&ch4](Obj& obj) {
 
 ## APIs Summary
 
-The APIs you will need to use channels are listed below:
+The channels' APIs you will need to use are listed below:
 
 ```c++
 // PushChannel
