@@ -4,5 +4,5 @@
 * [Config How-to](https://github.com/husky-team/husky/wiki/Config-How-to)
 * Components Guide:
     * [Object List](https://github.com/husky-team/husky/wiki/Object-List): the primary data abstraction
-    * Channel: objects communicate through channels
+    * [Channel](https://github.com/husky-team/husky/wiki/Channel): objects communicate through channels
     * Aggregator: AllReduce-like functionality
