@@ -167,7 +167,7 @@ list_execute(src_list, [&ch4](Obj& obj) {
 
 ## APIs Summary
 
-The channels' APIs you will need to use are listed below:
+The channels' APIs that users will normally need to use are listed below:
 
 ```c++
 // PushChannel
