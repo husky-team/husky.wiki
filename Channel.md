@@ -132,7 +132,7 @@ You notice that another type is provided. The type is `SumCombiner<int>`. This t
 
 ## Migrate Channel
 
-Objects in Objlist are free. You can use MigrateChannel to migrate a specific Objects to a given destination ObjList and a given thread. 
+Objects in Objlist are free to move. You can use MigrateChannel to migrate a specific Objects to a given thread. 
 
 Object type should be given when creating a MigrateChannel, as well as source ObjList and destination ObjList. 
 
