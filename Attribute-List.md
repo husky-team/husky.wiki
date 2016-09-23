@@ -56,12 +56,12 @@ objlist.del_attrlist("pr");
 The attribute can be accessed either through its corresponding object or index. The public member functions for `set` are:
 ```c++
 // set by index
-void set(const size_type idx, value_typeT&& attr);  // move
-void set(const size_type idx, const value_type& attr);  // copy
+void set(const size_t idx, AttrT&& attr);  // move
+void set(const size_t idx, const AttrT& attr);  // copy
 
 // set by object
-void set(const object_type& obj, value_type&& attr);  // move
-void set(const object_type& obj, const value_type& attr);  // copy
+void set(const ObjT& obj, AttrT&& attr);  // move
+void set(const ObjT& obj, const AttrT& attr);  // copy
 ```
 The following example shows how to add an object and also set its attribute.
 ```c++
@@ -99,9 +99,9 @@ list_execute(objlist, [&](Obj& obj) {
 The public member functions for `get` are:
 ```c++
 // get by index
-reference get(const size_type idx);
+AttrT& get(const size_t idx);
 // get by object
-reference get(const object_type& obj);
+AttrT& get(const ObjT& obj);
 // get by []operator
-reference operator[] (size_type idx);
+AttrT& operator[] (size_t idx);
 ```
