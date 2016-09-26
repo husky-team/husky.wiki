@@ -85,7 +85,7 @@ void job() {
     // load data ...
     auto& boss_list = ObjListFactory::create_objlist<Boss>();
     auto& ch = ChannelFactory::create_push_combined_channel<int, SumCombiner<int>>(staff_list, boss_list);
-    list_execute(staff_list, [&](Staff& staff) { ch.push(0, 1); }); // send `1` to the Boss object with ID 0
+    list_execute(staff_list, [&](Staff& staff) { ch.push(1, 0); }); // send `1` to the Boss object with ID 0
     list_execute(boss_list, [&](Boss& boss) {
         int count = ch.get(boss);
         log_msg("I'm boss. My ID is "+std::to_string(boss.id())+". I saw "+std::to_string(count)+" staff.");
