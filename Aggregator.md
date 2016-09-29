@@ -39,7 +39,7 @@ grad.update_any([&](vector<double>& d){
   d[idx] += val;
 });
 ```
-After aggregating the values, the updates are just in fact kept inside the local copies. One way to perform a global aggregation is to use `HuskyAggregatorFactory::sync()` and you must ensure all executors take part into the synchronization. The other way is to first get the aggregator channel from `HuskyAggregatorFactory::get_channel()` and use it as an out channel of a `list_execute`, then the global aggregation is performed by the `list_execute` but eventually `HuskyAggregatorFactory::sync()` will be called.
+After aggregating the values, the updates are just in fact kept inside the local copies. One way to perform a global aggregation is to use `HuskyAggregatorFactory::sync()` and you must ensure all executors take part into the synchronization. The other way is to first get the aggregator channel from `HuskyAggregatorFactory::get_channel()` and use it as an out channel of a `list_execute`, then the global aggregation is performed by the `list_execute` but it's `HuskyAggregatorFactory::sync()` that will be called eventually.
 ```c++
 HuskyAggregatorFactory::sync();
 
@@ -94,9 +94,9 @@ One more thing is that, inside the implementation of `Aggregator`, due to some t
 ```c++
 namespace lib {
 template <>
-void copy_assign<std::shared_ptr<T>>(std::shared_ptr<T>& a, const std::shared_ptr<T>& b) {
+void copy_assign<shared_ptr<T>>(shared_ptr<T>& a, const shared_ptr<T>& b){
   // instead of `a = b;`
-  a = std::make_shared<T>(b->some_member);
+  a = make_shared<T>(b->some_member);
 }
 }  // namespace lib
 ``` 
@@ -137,9 +137,11 @@ Extra Important Notes
 FAQ
 ---
 Q: Why the implementation of Aggregator is so complicated?
+
 A: Because the implementation takes care of the storage, thread cooperation for local aggregation, network communication for global aggregation, etc. But as long as you feel happy to use it, I think it's worth anyway.
 
 Q: I get unexpected results, exceptions or seg-fault when using Aggregator ... How to debug?
+
 A: There are many potential reasons:
    1. Wrong initial value, like vector with wrong size, objects with some nullptr members
    2. Wrong zero value, like vector with wrong size, objects with some nullptr members
@@ -149,4 +151,5 @@ A: There are many potential reasons:
    6. If items above don't give you any help, kindly open an new issue.
 
 Q: What's the relationship between husky and alaska?
+
 A: Kindly see [here](http://dogs.petbreeds.com/compare/5-142/Alaskan-Malamute-vs-Siberian-Husky).
