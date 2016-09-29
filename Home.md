@@ -5,6 +5,6 @@
 * Components Guide:
     * [Object List](https://github.com/husky-team/husky/wiki/Object-List): the primary data abstraction
     * [Channel](https://github.com/husky-team/husky/wiki/Channel): objects communicate through channels
-    * Aggregator: AllReduce-like functionality
+    * [Aggregator](https://github.com/husky-team/husky/wiki/Aggregator): AllReduce-like functionality
 * Latest Features:
     * [Attribute List](https://github.com/husky-team/husky/wiki/Attribute-List): separate attributes from Husky object
