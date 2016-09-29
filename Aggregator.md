@@ -1,13 +1,13 @@
 What Is It?
 -----------
-**Aggregator** is designed for aggregating some values from all executors and then each executor can get the aggregated values. Common use cases are finding the top k elements, counting number of elements, calculating the sum of the gradients in a ML algorithm, etc.
+**Aggregator** is designed for aggregating some values from all executors and then each executor can get the aggregated values. Common use cases are finding the top k elements, counting the number of elements, calculating the sum of the gradients in a machine learning algorithm, etc.
 
 How to Use It?
 --------------
 First of all, include the headers. It's enough to include just `lib/husky_aggregator_factory.hpp`.
 
 Then you can create aggregators using the class **`Aggregator`**. The constructor needs two things, one is the initial value and the other one is the aggregation rule which is a lambda function, e.g. to create an aggregator for summation:
-```
+```c++
 Aggregator<int> agg(0, [](int& a, const int& b){ a += b; });
 ``` 
 The initial value here is zero. And the aggregation rule is to tell, with a new coming value `b`, how the aggregator value `a` should be updated. For summation, we just add `b` into `a`. By default, `Aggregator` uses the default construtor for the initial value and uses `+` or `+=` as the aggregation rule. So here to create an aggregator for summation can be simplified:
@@ -55,7 +55,7 @@ And after the global aggregation, we can fetch the value using `get_value()`. He
 int sum = agg.get_value();
 vector<double>& sum_of_grad = grad.get_value();
 ```
-Finally an easy example is give for summary:
+Finally an easy example is given for summary:
 ```c++
 // 0. header
 #include "lib/husky_aggregator_factory.hpp"
@@ -84,7 +84,7 @@ agg.to_reset_each_iter();
 // or back to keep aggregating
 agg.to_keep_aggregate();
 ```
-Another thing is that, by default, those aggregators who get new updates will take part in a global aggregation. But sometimes we just want some of the aggregators to be globally aggregated. This can be done using `inactivate()`. Inactive aggregators still accept updates but will not get involved into the global aggregation to synchronize the updates. Note that once `activate()` or `inactivate()` is called, they should be called by all executors:
+Another thing is that, by default, those aggregators who get new updates will take part in a global aggregation. But sometimes we just want some of the aggregators to be globally aggregated. This can be done using `inactivate()`. Inactive aggregators still accept updates but will not get involved in the global aggregation to synchronize the updates. Note that once `activate()` or `inactivate()` is called, they should be called by all executors:
 ```c++
 agg.inactivate();
 // or back to active
@@ -125,31 +125,28 @@ Extra Important Notes
 ---------------------
 1. Aggregators can only be used when the `job` function is running.
 2. The order to create each aggregator must be the same for each thread.
-3. Don't forget to give the zero value if it's different from the one from default construtor.
+3. Don't forget to give the zero value if it's different from the one from default constructor.
 8. Zero Value Lambda is used only when `update_any` is used.
 4. Zero Value should be zero: `A + Zero Value == A`
 5. Aggregator is reference counter based. They are copyable within one thread. Avoid sharing an aggregator instance among multi threads.
 6. Each aggregator has ONE copy for read and local copies for write in one machine. These copies will be destroyed when the reference counter is dropped to 0.
-7. Complexity. Creation:O(1); Update:O(1); GetValue:O(1); GlobalSynchronization:O(2NM)(N is the num of active aggregators that get updates and M is the num of machines)
+7. Complexity. Creation:O(1); Update:O(1); GetValue:O(1); GlobalSynchronization:O(2NM)(N is the number of active aggregators that get updates and M is the number of machines)
 8. The global aggregation of aggregators will be assigned to executors evenly, in terms of the number of aggregators. So if the aggregation of an aggregator is heavy, it's suggested to split this aggregator into multiple aggregators.
 9. Aggregators may have different global centers for their global aggregation.
 
 FAQ
 ---
-Q: Why the implementation of Aggregator is so complicated?
-
+Q: Why the implementation of Aggregator is so complicated?<br>
 A: Because the implementation takes care of the storage, thread cooperation for local aggregation, network communication for global aggregation, etc. But as long as you feel happy to use it, I think it's worth anyway.
 
-Q: I get unexpected results, exceptions or seg-fault when using Aggregator ... How to debug?
-
+Q: I get unexpected results, exceptions or seg-fault when using Aggregator ... How to debug?<br>
 A: There are many potential reasons:
-   1. Wrong initial value, like vector with wrong size, objects with some nullptr members
-   2. Wrong zero value, like vector with wrong size, objects with some nullptr members
-   3. Wrong serialzation and deserialization of the aggregator value.
+   1. Wrong initial value, like vector with the wrong size, objects with some nullptr members
+   2. Wrong zero value, like vector with the wrong size, objects with some nullptr members
+   3. Wrong serialization and deserialization of the aggregator value.
    4. A destroyed variable is used inside zero value lambda, i.e. the variable may has already been destroyed because it's out of its definition scope.
    5. Check if you need to override `copy_assign` function.
-   6. If items above don't give you any help, kindly open an new issue.
+   6. If items above don't give you any help, kindly open a new issue.
 
-Q: What's the relationship between husky and alaska?
-
+Q: What's the relationship between husky and alaska? <br>
 A: Kindly see [here](http://dogs.petbreeds.com/compare/5-142/Alaskan-Malamute-vs-Siberian-Husky).
