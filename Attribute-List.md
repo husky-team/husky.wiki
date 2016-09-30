@@ -73,7 +73,10 @@ auto& dblist = objlist.create_attrlist<double>("db");
 
 // 3. add an object and get its index
 auto idx = objlist.add_object(Obj(0));
+
+// 4. set the attribute value
 dblist.set(idx, 1.0);
+// or dblist[idx] = 1.0;
 ```
 **[CAUTION]** To set the attribute by object needs the object in the object list. Let's see a wrong example first:
 ```c++
@@ -94,6 +97,7 @@ The above usage is wrong because `newobj` is not "in" `objlist`, and it leads to
 ```c++
 list_execute(objlist, [&](Obj& obj) {
     dblist.set(obj, 0.0);
+    // or dblist[obj] = 0.0;
 });
 ```
 The public member functions for `get` are:
@@ -102,6 +106,8 @@ The public member functions for `get` are:
 AttrT& get(const size_t idx);
 // get by object
 AttrT& get(const ObjT& obj);
-// get by []operator
+// get by []operator with index
 AttrT& operator[] (size_t idx);
+// get by []operator with object
+AttrT& operator[] (const ObjT& obj);
 ```
