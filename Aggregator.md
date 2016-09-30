@@ -4,7 +4,7 @@ What Is It?
 
 How to Use It?
 --------------
-First of all, include the headers. It's enough to include just `lib/husky_aggregator_factory.hpp`.
+First of all, include the headers. It's enough to include just `lib/aggregator_factory.hpp`.
 
 Then you can create aggregators using the class **`Aggregator`**. The constructor needs two things, one is the initial value and the other one is the aggregation rule which is a lambda function, e.g. to create an aggregator for summation:
 ```c++
@@ -41,16 +41,16 @@ grad.update_any([&](vector<double>& d){
 ```
 After aggregating the values, the updates are just in fact kept inside the local copies. One way to perform a global aggregation is to use `HuskyAggregatorFactory::sync()` and you must ensure all executors take part into the synchronization. The other way is to first get the aggregator channel from `HuskyAggregatorFactory::get_channel()` and use it as an out channel of a `list_execute`, then the global aggregation is performed by the `list_execute` but it's `HuskyAggregatorFactory::sync()` that will be called eventually.
 ```c++
-HuskyAggregatorFactory::sync();
+AggregatorFactory::sync();
 
 /*** or using aggregator channel ***/
 
-auto& ac = HuskyAggregatorFactory::get_channel();
+auto& ac = AggregatorFactory::get_channel();
 list_execute(obj_list, {}, {&ac}, [&](OBJ& obj) { 
   ...  // here we can give updates to some aggregators
 });
 ```
-And after the global aggregation, we can fetch the value using `get_value()`. Here `get_value()` returns the reference to the final aggregated value and this value is shared by all executors on the same machines. Modification of the value may influence other executors and may have thread safety issues.
+And after the global aggregation, we can fetch the value using `get_value()`. Here `get_value()` returns the reference to the final aggregated value and this value is **shared** by all executors on the same machines. Modification of the value may influence other executors and may have thread safety issues.
 ```c++
 int sum = agg.get_value();
 vector<double>& sum_of_grad = grad.get_value();
@@ -58,12 +58,12 @@ vector<double>& sum_of_grad = grad.get_value();
 Finally an easy example is given for summary:
 ```c++
 // 0. header
-#include "lib/husky_aggregator_factory.hpp"
+#include "lib/aggregator_factory.hpp"
 
 void job() {
   // 1. create the aggregator
   Aggregator<int> sum;
-  auto& ac = HuskyAggregatorFactory::get_channel();
+  auto& ac = AggregatorFactory::get_channel();
 
   // 3. ensure you perform a list_execute for a global aggregation
   list_execute(obj_list, {}, {&ac}, [&](OBJ & obj) {
@@ -90,7 +90,7 @@ agg.inactivate();
 // or back to active
 agg.activate();
 ```
-One more thing is that, inside the implementation of `Aggregator`, due to some thread safety issues, sometimes it's necessary to make a new copy of the aggregator value and any modification of the new copy will not affect the origin copy. By default, Aggregator use operator `=` to make a new copy but for some classes, operator `=` may not really create an independent copy, like `std::shared_ptr`. To solve this problem, we need to specialize a template function called `lib::copy_aggisn`. Take `std::shared_ptr` as an example:
+One more thing is that, inside the implementation of `Aggregator`, due to some thread safety issues, sometimes it's necessary to make a new copy of the aggregator value and any modification of the new copy must not affect the origin copy. By default, Aggregator use operator `=` to make a new copy but for some classes, operator `=` may not really create an independent copy, like `std::shared_ptr`. To solve this problem, we need to specialize a template function called `lib::copy_aggisn`. Take `std::shared_ptr` as an example:
 ```c++
 namespace lib {
 template <>
@@ -152,7 +152,7 @@ A: There are many potential reasons:
    3. Wrong serialization and deserialization of the aggregator value.
    4. A destroyed variable is used inside zero value lambda, i.e. the variable may has already been destroyed because it's out of its definition scope.
    5. Check if you need to override `copy_assign` function.
-   6. If items above don't give you any help, kindly open a new issue.
+   6. If items above don't give you any help, kindly open a new issue and give us the details.
 
 Q: What's the relationship between husky and alaska? <br>
 A: Kindly see [here](http://dogs.petbreeds.com/compare/5-142/Alaskan-Malamute-vs-Siberian-Husky).
