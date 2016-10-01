@@ -66,7 +66,7 @@ void job() {
   auto& ac = AggregatorFactory::get_channel();
 
   // 3. ensure you perform a list_execute for a global aggregation
-  list_execute(obj_list, {}, {&ac}, [&](OBJ & obj) {
+  list_execute(obj_list, {}, {&ac}, [&sum](OBJ & obj) {
      // 2. update the aggregator
      sum.update(1);
   });
