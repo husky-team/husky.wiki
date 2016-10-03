@@ -103,7 +103,7 @@ void copy_assign<shared_ptr<T>>(shared_ptr<T>& a, const shared_ptr<T>& b){
 During the global aggregation, aggregator values need to be serialized and sent to the global center and then be deserialized. And serialization and deserialization need to be done again when the values are broadcasted back from the global center. So ensure (and it's suggested) that you've overloaded `operator<<` and `operator>>` to serialize the value into a `BinStream` and deserialize the value out from a `BinStream`. If you don't want to overload these two operators, you can instead put two lambdas (one for deserialization and the other for serialization) as the fourth and fifth arguments when creating the aggregator. For example:
 ```c++
 const int K = 10;
-Aggregator<set<int>> topk(set<int>(),                           // 1. initial value
+Aggregator<set<int>> unique_topk(set<int>(),                    // 1. initial value
   [](set<int>& a, const set<int>& b) {                          // 2. aggregation rule
     for (int x : b) {
       if (a.size() == K && *a.begin() < x) a.erase(a.begin());
