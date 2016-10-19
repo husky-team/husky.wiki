@@ -36,7 +36,7 @@ husky::io::BinaryInputFormat infmt("hdfs:///path/to/data/on/hdfs");
 husky::load(infmt, [](husky::base::BinStream& file) { ... });
 ```
 
-Regex filter can be used to ignore files that don't match the pattern. The regex filter doesn't just check the file name, but checks the file path that starts from the base path. Regex expression follows the path and should start with a colon:
+Regex filter can be used to ignore files that don't match the pattern. The regex filter doesn't just check the file name, but checks the file path that starts from the base path. To add a regex filter, the regex expression should follow the path and start with a colon:
 ```c++
 // To read all the files, which locate in the /A/B/C, on HDFS.
 // These files start with `part-` and end with a number.
