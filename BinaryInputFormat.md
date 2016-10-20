@@ -7,9 +7,11 @@ Usage
 Directly use objects of **husky::io::HDFSBinaryInputFormat** and **husky::io::NFSBinaryInputFormat**
 ```c++
 // HDFS
+#include "io/input/hdfs_binary_inputformat.hpp"
 husky::io::HDFSBinaryInputFormat infmt;
 infmt.set_input("/path/to/data/on/hdfs");
 // NFS
+#include "io/input/nfs_binary_inputformat.hpp"
 husky::io::NFSBinaryInputFormat infmt;
 infmt.set_input("/path/to/data/on/nfs");
 
@@ -26,6 +28,7 @@ husky::load(infmt, [](husky::base::BinStream& file) {
 
 Use unified API **husky::io::BinaryInputFormat**. This is convenient because you only need to modify the config file if you want to change to another data storage system:
 ```c++
+#include "io/input/binary_inputformat.hpp"
 // General
 husky::io::BinaryInputFormat infmt("protocol:///path/to/data");
 // Read from NFS
