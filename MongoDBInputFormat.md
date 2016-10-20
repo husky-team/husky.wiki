@@ -4,7 +4,7 @@ MongoDBInputFormat is used for reading data from MongoDB in Husky. It is request
 
 ## Usage
 
-The code can be found at `io/input/mongodb_inputformat.{c,h}pp`
+The code can be found at `io/input/mongodb_inputformat.{c,h}pp`. Here is an example.
 
 ```c++
 husky::io::MongoDBInputFormat infmt;
