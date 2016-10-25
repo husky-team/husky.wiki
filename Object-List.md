@@ -33,16 +33,13 @@ That's all you need to do to define an object.
 
 ## Create an Object List
 
-You can create an Object List in three ways, but the last way is preferred. Definitely, you need to specify the Object Type for the Object List.
+You can create an Object List in two ways, but the last way is preferred. You need to specify the Object Type for the Object List when creating an Object List.
 
 ```c++
-// 1. Just define an Object List
-ObjList<Obj> Objlist;
-
-// 2. Create an Object List from ObjListFactory
+// 1. Create an Object List from ObjListFactory
 auto& objlist = ObjListFactory::create_objlist<Obj>();
 
-// 3. Create an Object List from ObjListFactory with a name
+// 2. Create an Object List from ObjListFactory with a name
 auto& objlist = ObjListFactory::create_objlist<Obj>("my_objlist");
 ```
 
