@@ -14,7 +14,7 @@ void job() {
 
 int main(int argc, char** argv) {
     init_with_args(argc, argv);
-    run_job(wc);
+    run_job(job);
     return 0;
 }
 ```
