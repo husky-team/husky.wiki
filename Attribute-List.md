@@ -8,7 +8,7 @@ An attribute can be primitive-typed, e.g., `double` is sufficient for a PR value
 ```c++
 class ComplexAttr {
  public:
-  ComplexAttr() = default;
+  ComplexAttr() = default;  // Default constructor cannot be deleted.
   ~ComplexAttr() = default;
   ComplexAttr(bool bVal, double dbVal, const std::string& strVal)
       : isTrue(bVal), someDb(dbVal), someStr(strVal) {}
@@ -18,7 +18,7 @@ class ComplexAttr {
   std::string someStr;
 };
 ```
-However, you should always avoid using complex type for attributes unless it is necessary, because abusing this will make column-store degenerates into row-store.
+However, you should always avoid using complex type for attributes unless it is necessary because abusing this will make column-store degenerates into row-store. In addition, please note that, like an Object class, *a default constructor must be provided*.
 
 Now let's see how to create an attribute list.
 ## Create an Attribute List
