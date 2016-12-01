@@ -14,11 +14,11 @@ Currently, 4 kinds of Channels are available in Husky.
 
 * Migrate Channel
 
-## Channel Factory
+## Channel Store
 
-All Channels should be created through the `ChannelFactory`. The life cycle of the channels is beyond the scope, so if you want to really destroy a channel, you need to use `drop_channel` function.
+All Channels should be created through the `ChannelStore`. The life cycle of the channels is beyond the scope, so if you want to really destroy a channel, you need to use `drop_channel` function.
 
-The APIs for ChannelFactory are listed (The ChannelFactory namespace is omitted):
+The APIs for ChannelStore are listed (The ChannelStore namespace is omitted):
 
 ```c++
 
@@ -72,7 +72,7 @@ get_broadcast_channel(const std::string& name = "");
 static void drop_channel(const std::string& name);
 ```
 
-As you can see, we can create channel without given a name. In this case, ChannelFactory will automatically generate a name for you channel. Since you don't know the name of your channel, you can not get the channel or drop the channel through name. To make it simpler, the name for channels are not provided in the examples below.
+As you can see, we can create channel without given a name. In this case, ChannelStore will automatically generate a name for you channel. Since you don't know the name of your channel, you can not get the channel or drop the channel through name. To make it simpler, the name for channels are not provided in the examples below.
 
 ## Push Channel
 
@@ -81,7 +81,7 @@ PushChannel is arguably the most frequently used Channel. You can use PushChanne
 To create a PushChannel, you need to specify the message type you want to pass through the Channel as well as the source ObjList and destination ObjList. You can create PushChannel of integers from src_list to dst_list like this:
 
 ```c++
-auto& ch = ChannelFactory::create_push_channel<int>(src_list, dst_list);
+auto& ch = ChannelStore::create_push_channel<int>(src_list, dst_list);
 ```
 
 Then, when you `list_execute` over the src_list, you can `put` the messages to the channel. You need to decide which Object in the destination ObjList should get your messages.
@@ -109,7 +109,7 @@ HDFSLineInputFormat infmt;
 infmt.set_input(Context::get_param("input"));
 
 ObjList<Word> word_list;
-auto& ch = ChannelFactory::create_push_combined_channel<int, SumCombiner<int>>(infmt, word_list);
+auto& ch = ChannelStore::create_push_combined_channel<int, SumCombiner<int>>(infmt, word_list);
 ```
 
 Then, you can just use PushChannel's `put` function in `load` function.
@@ -119,7 +119,7 @@ Then, you can just use PushChannel's `put` function in `load` function.
 PushCombinedChannel is almost the same as the PushChannel, except that In PushCombinedChannel, you need to provide another   type to define how you want to combine the messages sent to the same key. 
 
 ```c++
-auto& ch2 = ChannelFactory::create_push_combined_channel<int, SumCombiner<int>>(src_list, dst_list);
+auto& ch2 = ChannelStore::create_push_combined_channel<int, SumCombiner<int>>(src_list, dst_list);
 list_execute(src_list, [&ch2](Obj& obj) {
     ch2.push(msg, key);  // send msg to key
 });
@@ -137,7 +137,7 @@ Objects in Objlist are free to move. You can use MigrateChannel to migrate a spe
 Object type should be given when creating a MigrateChannel, as well as source ObjList and destination ObjList. 
 
 ```c++
-auto& ch3 = ChannelFactory::create_migrate_channel<Obj>(src_list, dst_list);
+auto& ch3 = ChannelStore::create_migrate_channel<Obj>(src_list, dst_list);
 list_execute(src_list, [&ch3](Obj& obj) {
     if (obj.id() == 0)
         ch3.migrate(obj, 0);  // Migrate to thread 0
@@ -156,7 +156,7 @@ You can use BroadcastChannel to broadcast key/value pairs. After the broadcastin
 So in BroadcastChannel, no destination ObjList needs to be provided. Only the source ObjList is enough. You also need to specify the key type and the value type of the BroadcastChannel. In the example below, we create a BroadcastChannel with int as key type, std::string as value type. The source ObjList is src_list.
 
 ```c++
-auto& ch4 = ChannelFactory::create_broadcast_channel<int, std::string>(src_list);
+auto& ch4 = ChannelStore::create_broadcast_channel<int, std::string>(src_list);
 list_execute(src_list, [&ch4](Obj& obj) {
     ch4.broadcast(key, value);  // broadcast key, value pair
 });
