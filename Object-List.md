@@ -36,21 +36,21 @@ That's all you need to do to define an object.
 You can create an Object List in two ways, but the last way is preferred. You need to specify the Object Type for the Object List when creating an Object List.
 
 ```c++
-// 1. Create an Object List from ObjListFactory
-auto& objlist = ObjListFactory::create_objlist<Obj>();
+// 1. Create an Object List from ObjListStore
+auto& objlist = ObjListStore::create_objlist<Obj>();
 
-// 2. Create an Object List from ObjListFactory with a name
-auto& objlist = ObjListFactory::create_objlist<Obj>("my_objlist");
+// 2. Create an Object List from ObjListStore with a name
+auto& objlist = ObjListStore::create_objlist<Obj>("my_objlist");
 ```
 
-When you use ObjListFactory to create an Object List, don't forget to get it using a reference "&". 
+When you use ObjListStore to create an Object List, don't forget to get it using a reference "&". 
 
 The benefit of using the third method is that now your Objlist has a name. You can later access this Object List using name or drop the Object List permanently. 
 
 ```c++
-auto& objlist2 = ObjListFactory::get_objlist<Obj>("my_objlist");  // The same list as before
+auto& objlist2 = ObjListStore::get_objlist<Obj>("my_objlist");  // The same list as before
 
-ObjListFactory::drop_objlist("my_objlist");  // my_objlist is dropped
+ObjListStore::drop_objlist("my_objlist");  // my_objlist is dropped
 ```
 
 ## Add Objects into ObjList
