@@ -31,11 +31,11 @@ BIN_DIR=/some/nfs/husky/release
 In NFS, sometimes when we are testing a program we may update the program (i.e., the binary) quite frequently. This may cause inconsistency (i.e., different machines see different copies) and we want to avoid this. A quick fix is to modify the last statement in this way,
 
 ```bash
-time pssh -t 0 -P -h ${MACHINE_CFG} -x "-t -t" "cd $BIN_DIR && ls > /dev/null && ./$@"
+time pssh -t 0 -P -h ${MACHINE_CFG} -x "-t -t" "cd ${BIN_DIR} && ls > /dev/null && ./$@"
 ```
 
 To generate core dumps for better analysis we may achieve through the following,
 
 ```bash
-time pssh -t 0 -P -h ${MACHINE_CFG} -x "-t -t" "cd $BIN_DIR && ulimit -c unlimited && ./$@"
+time pssh -t 0 -P -h ${MACHINE_CFG} -x "-t -t" "cd ${BIN_DIR} && ulimit -c unlimited && ./$@"
 ```
