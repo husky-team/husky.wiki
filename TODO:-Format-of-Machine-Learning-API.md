@@ -1,5 +1,3 @@
-I have thought of several choices, but I don't have a clue of which one is absolutely better. Currently my preference is in descending order. Discussion may help for deciding the final choice.
-
 ## 1. Problem-based
 Basically, each machine learning problem is an optimization problem trying to optimize a function. Each problem can be made as an object. This object is responsible for telling others about the structure and characteristics of the problem. So, this object is in the form of the following (for example only):
 
