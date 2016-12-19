@@ -73,3 +73,6 @@ public:
 ```
 
 For each optimization problem, the user inherit this class and implement the virtual functions. Then, construct the object and call `train(some, parameters);` In fact this is similar to the first one, but this is a bit clumsy.
+
+# Performance issue
+It seems that the choice 1 and 3.2 can give the highest performance when it is implemented in a suitable way. For choice 1, if the `Problem` object is passed as a template parameter, the function call will become a normal function call. For choice 3.2, as long as one does not use a pointer or reference of the parent type to point to the object, normal function call will be done. However, in the choice 2 and 3.1, virtual function call (hidden in std::function) or function pointer will be used and may affect performance.
