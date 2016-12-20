@@ -7,7 +7,7 @@ More accurately, each model could assign different optimization problems to diff
 class XXXModel {
 public:
     double predict(Vector data);
-private: // maybe protected?
+protected:
     Vector w;
 };
 
