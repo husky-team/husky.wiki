@@ -43,3 +43,6 @@ printf("\n");
 
 ### 3. `Iterator` and `ConstIterator` (Deprecated)
 It can be got by `begin()` and `end()`. For dense vector, it is the same as `ValueIteraotr`. For sparse vector, it is the same as FeaValIterator. It is deprecated as it violates the 'one once, done for both dense and sparse vector' philosophy.
+
+# `LabeledPoint`
+It is basically a struct with two members, `x` and `y`. `x` is for storing the data and `y` is for storing the corresponding label. Usually `LabeledPoint` is used with `Vector`, with `x` being a `Vector`, but this is not a must.
