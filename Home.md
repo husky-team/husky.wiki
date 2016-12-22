@@ -11,6 +11,7 @@
         * [BinaryInputFormat](https://github.com/husky-team/husky/wiki/BinaryInputFormat): to read from binary files
         * [MongoDBInputFormat](https://github.com/husky-team/husky/wiki/MongoDBInputFormat): to read from MongoDB(in Sharding mode)
     * Machine Learning Library:
-        * [Vector and LabeledPoint](https://github.com/husky-team/husky/wiki/Vector-and-LabeledPoint)
+        * [Vector](https://github.com/husky-team/husky/wiki/Vector): a class for representing mathematical vectors for machine learning 
+        * [LabeledPoint](https://github.com/husky-team/husky/wiki/LabeledPoint): a class for representing labeled data mainly for supervised machine learning
 * Latest Features:
     * [Attribute List](https://github.com/husky-team/husky/wiki/Attribute-List): separate attributes from Husky object
