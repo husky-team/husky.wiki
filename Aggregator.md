@@ -72,7 +72,7 @@ void job() {
   });
 
   // 4. get the aggregation value
-  log_msg(std::to_string(sum.get_value()));
+  LOG_I << sum.get_value();
 }
 ```
 
@@ -90,7 +90,7 @@ agg.inactivate();
 // or back to active
 agg.activate();
 ```
-One more thing is that, inside the implementation of `Aggregator`, due to some thread safety issues, sometimes it's necessary to make a new copy of the aggregator value and any modification of the new copy must not affect the origin copy. By default, Aggregator use operator `=` to make a new copy but for some classes, operator `=` may not really create an independent copy, like `std::shared_ptr`. To solve this problem, we need to specialize a template function called `lib::copy_aggisn`. Take `std::shared_ptr` as an example:
+One more thing is that inside the implementation of `Aggregator`, due to some thread safety issues, sometimes it's necessary to make a new copy of the aggregator value and any modification of the new copy must not affect the origin copy. By default, Aggregator use operator `=` to make a new copy but for some classes, operator `=` may not really create an independent copy, like `std::shared_ptr`. To solve this problem, we need to specialize a template function called `lib::copy_aggisn`. Take `std::shared_ptr` as an example:
 ```c++
 namespace lib {
 template <>
@@ -128,7 +128,7 @@ Extra Important Notes
 3. Don't forget to give the zero value if it's different from the one from default constructor.
 8. Zero Value Lambda is used only when `update_any` is used.
 4. Zero Value should be zero: `A + Zero Value == A`
-5. Aggregator is reference counter based. They are copyable within one thread. Avoid sharing an aggregator instance among multi threads.
+5. An aggregator is reference counter based. They are copyable within one thread. Avoid sharing an aggregator instance among multi threads.
 6. Each aggregator has ONE copy for read and local copies for write in one machine. These copies will be destroyed when the reference counter is dropped to 0.
 7. **Creation**: wait_for_first, ordered, call_by_all<br>
    **Update**: O(1), disordered<br>
