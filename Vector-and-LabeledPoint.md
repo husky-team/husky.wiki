@@ -20,7 +20,7 @@ This is the most important feature allowing the philosophy of 'one once, done fo
 ### 1. `ValueIterator` and `ConstValueIterator`
 It can be got by `begin_value()` and `end_value()`. The following program will print out all the elements if `is_sparse == false` or print out all the non-zero elements if `is_sparse == true`.
 ```C++
-is_sparse = true; // Can also be false! Everything else would be the same!
+const bool is_sparse = true; // Can also be false! Everything else would be the same!
 Vector<double, is_sparse> x(10);
 // Set some values on x
 for (auto it = x.begin_value(); it != x.end_value(); ++it) {
@@ -32,7 +32,7 @@ printf("\n");
 ### 2. `FeaValIterator` and `ConstFeaValIterator`
 It can be got by `begin_feaval()` and `end_feaval()`. The following program will print out all the `(feature_id, value)` if `is_sparse == false` or print out all the `(feature_id, value)` with non-zero values if `is_sparse == true`.
 ```C++
-is_sparse = true; // Can also be false! Everything else would be the same!
+const bool is_sparse = true; // Can also be false! Everything else would be the same!
 Vector<double, is_sparse> x(10);
 // Set some values on x
 for (auto it = x.begin_feaval(); it != x.end_feaval(); ++it) {
