@@ -1,6 +1,5 @@
-`Vector` is a class for representing mathematical vectors for machine learning. `LabeledPoint` is a class for representing labeled data mainly for supervised machine learning.
+`Vector` is a class for representing mathematical vectors for machine learning.
 
-# `Vector`
 `Vector` has two template parameters, namely `T` and `is_sparse`. `T` is for specifying the type of the elements inside `Vector`. `is_sparse` is for specifying whether the `Vector` is sparse or not. If the `Vector` is sparse, the zero elements will not be stored. Each element will be stored as a pair of `(feature_id, value)`.
 
 The APIs of sparse and dense vectors are mostly the same. In fact, the API of sparse vector is (nearly) the subset of dense vector. The philosophy is that, we should always **'one once, done for both dense and sparse vector'**.
@@ -43,6 +42,3 @@ printf("\n");
 
 ### 3. `Iterator` and `ConstIterator` (Deprecated)
 It can be got by `begin()` and `end()`. For dense vector, it is the same as `ValueIteraotr`. For sparse vector, it is the same as FeaValIterator. It is deprecated as it violates the 'one once, done for both dense and sparse vector' philosophy.
-
-# `LabeledPoint`
-It is basically a struct with two members, `x` and `y`. `x` is for storing the data and `y` is for storing the corresponding label. Usually `LabeledPoint` is used with `Vector`, with `x` being a `Vector`, but this is not a must.
