@@ -3,6 +3,7 @@
 * [Quick Start](https://github.com/husky-team/husky/wiki/Quick-Start): this gives you a quick introduction to programming in C++ Husky
 * [Config How-to](https://github.com/husky-team/husky/wiki/Config-How-to)
 * [Run Husky in a Cluster](https://github.com/husky-team/husky/wiki/Run-Husky-in-a-Cluster)
+* [Build Husky on Windows](https://github.com/husky-team/husky/wiki/Build-Husky-on-Windows)
 * Components Guide:
     * [Object List](https://github.com/husky-team/husky/wiki/Object-List): the primary data abstraction
     * [Channel](https://github.com/husky-team/husky/wiki/Channel): objects communicate through channels
