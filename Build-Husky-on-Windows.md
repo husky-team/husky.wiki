@@ -23,7 +23,7 @@ We only need to build the project `libtcmalloc_minimal` on Windows. Before build
 If you don't have `git` on Windows, download and install from `https://git-scm.com/`.
 
 # Building Husky with CMake
-Download the  [husky-master](https://github.com/husky-team/husky), and make a dir named `debug` or `release`. Then run the following commands with CMake in the CMD of Windows:
+Download the  [husky-master](https://github.com/husky-team/husky), and make a directory named `debug` or `release` inside the Husky folder. Then run the following commands from that directory:
 
 ```bat
 cmake .. -DZMQ_INCLUDE_DIR="X:\libzmq\include" -DZMQ_LIBRARY="X:\libzmq\bin\x64\Release\v140\dynamic\libzmq.lib" -DTCMALLOC_LIBRARY="X:\gperftools\x64\Release\libtcmalloc_minimal.lib" -DBOOST_LIBRARYDIR="X:\boost_1_62_0\stage\lib" -DBOOST_ROOT="X:\boost_1_62_0" -DBOOST_INCLUDEDIR="X:\boost_1_62_0" -DCMAKE_LIBRARY_PATH="X:\boost_1_62_0\stage\lib" -DBoost_USE_STATIC_LIBS=On -DCMAKE_CXX_FLAGS="/EHsc /DNOMINMAX /DGLOG_NO_ABBREVIATED_SEVERITIES" -G "Visual Studio 14 2015 Win64" -DCMAKE_EXE_LINKER_FLAGS="/machine:x64" -DCMAKE_STATIC_LINKER_FLAGS="/machine:x64" -DCMAKE_BUILD_TYPE=Release
