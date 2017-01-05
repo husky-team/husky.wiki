@@ -1,9 +1,7 @@
 This tutorial is about how to build Husky on Windows using Visual Studio 2015. Note that using older versions of Visual Studio won't work due to incomplete support for C++14. The following assuming the build configuration to be `Release` and `x64`.
 
 #CMake Installation
-Download the CMake:
-`https://cmake.org/`
-And install it with the tutorial of CMake. Make sure that `X:\Cmake\bin` is in the `Path` of your Windows after the installation.
+Download [CMake](https://cmake.org/) and install it based on the CMake tutorial. Make sure that `X:\Cmake\bin` is in the `Path` of your Windows after the installation.
 
 # ZeroMQ Installation
 ## libzmq
