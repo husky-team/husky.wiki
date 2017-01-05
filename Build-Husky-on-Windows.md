@@ -15,7 +15,7 @@ After a few minutes of configurations, run the `b2.exe` directly or run the `b2.
 `b2.exe --build-type=complete toolset=msvc-14.0 threading=multi link=shared address-model=64`.
 
 ## TCMalloc Installation
-We only need to build the project `libtcmalloc_minimal` on Windows. Before building, add one macro `#define _CRT_NO_TIME_T 1` at the end of `src/windows/config.h`.
+The TCMalloc is one component of the [gperftools](https://github.com/gperftools/gperftools). Download the [gperftools](https://github.com/gperftools/gperftools) and open the `gperftools.sln` first. In this case, we only need to build the project `libtcmalloc_minimal` on Windows. Before building, add one macro `#define _CRT_NO_TIME_T 1` at the end of `src/windows/config.h`.
 
 ## Git Installation
 If you don't have `git` on Windows, download and install from `https://git-scm.com/`.
