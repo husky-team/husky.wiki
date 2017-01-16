@@ -30,3 +30,23 @@ cmake .. -DZMQ_INCLUDE_DIR="X:\libzmq\include" -DZMQ_LIBRARY="X:\libzmq\bin\x64\
 Please modify the script above based on your actual configuration.
 
 After that you will see a Visual Studio Solution file in the folder. Then we can use Visual Studio to work with it.
+
+## Run Husky on Windows
+Select the target programs and compile them first in Visual Studio. Then direct to the dictionary which contains the target executable files. Please copy the `libzmq.dll` from libzmq project to here if needed. We also need to know the host ip in order to write our configuration file. Open CMD and enter the command `ipconfig`, so `ipv4 address` can be found in the output list.
+
+Over and above them, write a configuration file named `conf.txt` and it will look like the following demo.
+```bat
+# Required
+master_host=137.189.90.27
+master_port=6090
+comm_port=2294
+
+# For Master
+serve=1
+
+# Session for worker information
+[worker]
+info=137.189.90.27:4
+```
+
+Ultimately, we can run husky and make a test. Open 2 `CMD.exe` and redircet to the target dirctionary. Enter `Master --conf conf.txt` and `PI --conf conf.txt` respectively. Seconds later, the results will be found and we run the husky demo successfully.
