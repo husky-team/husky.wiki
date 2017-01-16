@@ -32,7 +32,7 @@ Please modify the script above based on your actual configuration.
 After that you will see a Visual Studio Solution file in the folder. Then we can use Visual Studio to work with it.
 
 ## Run Husky on Windows
-Select the target programs and compile them first in Visual Studio. Then direct to the dictionary which contains the target executable files. Please copy the `libzmq.dll` from libzmq project to here if needed. We also need to know the host ip in order to write our configuration file. Open CMD and enter the command `ipconfig`, so `ipv4 address` can be found in the output list.
+Select the target programs and compile them first in Visual Studio. Then direct to the dictionary which contains the target executable files. Please copy the `libzmq.dll`, `libtcmalloc_minimal.dll` from libzmq project and gperftools project to here if needed. We also need to know the host ip in order to write our configuration file. Open CMD and enter the command `ipconfig`, so `ipv4 address` can be found in the output list.
 
 Over and above them, write a configuration file named `conf.txt` and it will look like the following demo.
 ```bat
