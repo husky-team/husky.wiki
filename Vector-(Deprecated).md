@@ -1,4 +1,4 @@
-As per the discussion at #197, `Vector` is **deprecated** and we should use Eigen library instead. Some utilities, such as serialization and deserialization, are already added in `lib/vector.hpp`.
+As per the discussion at issue [#197](https://github.com/husky-team/husky/issues/197), `Vector` is **deprecated** and we should use Eigen library instead. Some utilities, such as serialization and deserialization, are already added in `lib/vector.hpp`.
 
 `Vector` is a class for representing mathematical vectors for machine learning.
 
