@@ -1,3 +1,5 @@
+As per the discussion at #197, `Vector` is **deprecated** and we should use Eigen library instead. Some utilities, such as serialization and deserialization, are already added in `lib/vector.hpp`.
+
 `Vector` is a class for representing mathematical vectors for machine learning.
 
 `Vector` has two template parameters, namely `T` and `is_sparse`. `T` is for specifying the type of the elements inside `Vector`. `is_sparse` is for specifying whether the `Vector` is sparse or not. If the `Vector` is sparse, the zero elements will not be stored. Each element will be stored as a pair of `(feature_id, value)`.
