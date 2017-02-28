@@ -20,6 +20,11 @@ The example above shows all parameters required by Husky itself. Master will run
 ./program --conf=/path/to/config.ini
 ```
 
+If you want to cache the log messages from Husky, set the `log_dir` to enable it.
+```ini
+log_dir=/path/to/log
+```
+
 If Husky is compiled with HDFS support, one may want to provide HDFS information as well. For example, the following in the configuration file tells Husky the host and port of the HDFS namenode.
 
 ```ini
@@ -30,7 +35,7 @@ hdfs_namenode_port=9000
 You may also pass the arguments in the command line. For example,
 
 ```bash
-./program --conf=/path/to/config.ini --hdfs_namenode=master --hdfs_namenode_port=9000
+./program --conf=/path/to/config.ini --log_dir=/path/to/log --hdfs_namenode=master --hdfs_namenode_port=9000
 ```
 
 Arguments in the command line will override those specified in the configuration file.
