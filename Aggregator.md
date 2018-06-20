@@ -155,4 +155,4 @@ A: There are many potential reasons:
    6. If items above don't give you any help, kindly open a new issue and give us the details.
 
 Q: What's the relationship between husky and alaska? <br>
-A: Kindly see [here](http://dogs.petbreeds.com/compare/5-142/Alaskan-Malamute-vs-Siberian-Husky).
+A: Kindly see [here](https://www.youtube.com/watch?v=Q2HC4-LHhcM).
